@@ -11,8 +11,12 @@ app.use(helmet());
 app.use(morgan('dev'));
 app.use(cors({
   origin: process.env.ALLOWED_ORIGINS?.split(',') || 'http://localhost:4200',
-  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+  methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+   allowedHeaders: ['Authorization', 'Content-Type'],      
+  credentials: true 
 }));
+app.options('*', cors());
+
 app.use(express.json());
 
 // --- Routes ---
