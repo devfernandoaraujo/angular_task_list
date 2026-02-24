@@ -38,6 +38,8 @@ lives, but the Angular services need tests too.
 used. I'd upgrade to the latest version to pick up security patches and avoid 
 depending on deprecated packages.
 
+**Create a UI with authentication to add admin role to users** By default the application could have a master admin user that would be the responsable to login and add new users to admin role. The new users could remove themselves from the admin role but not others
+
 ## Security Considerations
 
 Every protected route goes through verifyToken middleware which calls verifyIdToken(token, true). The true flag checks if the token has been revoked — without it a signed-out user's token stays valid for an hour. Firebase error codes get mapped to plain messages before anything goes back to the client.
